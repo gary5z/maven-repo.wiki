@@ -46,14 +46,6 @@ Uploaded: file://d:/git-maven-repo/com/oracle/ojdbc14/maven-metadata.xml (307 B 
 [INFO] ------------------------------------------------------------------------
 ```
 
-说明：Maven会在deploy时，自动编译生成依赖文件
-
-```
-maven-metadata.xml
-maven-metadata.xml.md5
-maven-metadata.xml.sha1
-```
-
 ### 3. 上传GitHub仓库
 
 新建批处理文件 git-init.bat
@@ -119,10 +111,30 @@ Branch 'master' set up to track remote branch 'master' from 'origin'.
     </dependencies>
 
 
-## 关于maven deploy命令
+## 关于maven deploy
 The [deploy](https://maven.apache.org/plugins/maven-deploy-plugin/) plugin has 2 goals:
 - [deploy:deploy](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html)  is used to automatically install the artifact, its pom and the attached artifacts produced by a particular project. Most if not all of the information related to the deployment is stored in the project's pom.
 - [deploy:deploy-file](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-file-mojo.html) is used to install a single artifact along with its pom. In that case the artifact information can be taken from an optionally specified pomFile, but can be completed/overriden using the command line.
+
+说明：执行deploy，Maven会编译并生成依赖文件
+
+```
+maven-metadata.xml
+maven-metadata.xml.md5
+maven-metadata.xml.sha1
+```
+
+其中md5, sha1校验文件是用来保证这个meta文件的完整性。
+
+maven在编绎项目时，会先尝试请求maven-metadata.xml，如果没有找到，则会直接尝试请求到jar文件，在下载jar文件时也会尝试下载jar的md5, sha1文件。
+
+maven-metadata.xml文件很重要，如果没有这个文件来指明最新的jar版本，那么即使远程仓库里的jar更新了版本，本地maven编绎时用上-U参数，也不会拉取到最新的jar！
+
+所以并不能简单地把jar包放到github上就完事了，一定要先在本地Deploy，生成maven-metadata.xml文件，并上传到github上。
+
+
+* 参考：http://maven.apache.org/ref/3.2.2/maven-repository-metadata/repository-metadata.html
+* Maven仓库关系参考：https://maven.apache.org/repository/index.html
 
 ## 关于git命令
 
