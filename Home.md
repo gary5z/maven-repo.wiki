@@ -96,9 +96,11 @@ Branch 'master' set up to track remote branch 'master' from 'origin'.
         </repository>
         <repository>
             <id>gary5z-maven-repo</id>
-            <url>https://raw.githubusercontent.com/gary5z/maven-repo/master/repository</url>
+            <url>https://raw.githubusercontent.com/gary5z/maven-repo/master</url>
         </repository>
     </repositories>
+
+说明：github使用raw.githubusercontent.com这个域名用于raw文件下载
 
 > 配置dependency
 
@@ -136,10 +138,11 @@ maven-metadata.xml文件很重要，如果没有这个文件来指明最新的ja
 * 参考：http://maven.apache.org/ref/3.2.2/maven-repository-metadata/repository-metadata.html
 * Maven仓库关系参考：https://maven.apache.org/repository/index.html
 
-## 关于git命令
+## 关于git
+
+> 初次提交
 
 ```bash
-初始步骤：
 1. git init // 初始化本地git仓库
 
 2. git add * // 添加文件索引添加至本地git仓库，* 表示当前目录所有文件
@@ -152,6 +155,8 @@ maven-metadata.xml文件很重要，如果没有这个文件来指明最新的ja
 
 6. git push -u origin master // 把本地仓库的文件推送到远程仓库。origin为远程仓库别名，master为本地分支名
 ```
+
+> 非初次提交
 
 已创建本地仓库，下次提交远程仓库时，可以直接通过git add, git commit, git push命令提交更新。
 ```
